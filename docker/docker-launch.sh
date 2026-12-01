@@ -6,4 +6,4 @@ cd "$(dirname "$0")" || exit 1
 export USERNAME="$(id -un)" USER_UID="$(id -u)" USER_GID="$(id -g)"
 
 # Start container and wait for Terminator to close, then remove the container and network.
-docker compose up --build && docker compose down
+docker compose up && docker compose down

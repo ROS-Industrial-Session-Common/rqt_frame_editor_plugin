@@ -17,6 +17,7 @@ RUN apt-get update \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         gir1.2-keybinder-3.0 gir1.2-notify-0.7 librsvg2-common shared-mime-info \
+        iproute2 \
     && rm -rf /var/lib/apt/lists/*
 
 # Use the host user's IDs so files on the bind mount stay writable.
@@ -32,6 +33,9 @@ RUN userdel -r ubuntu \
 WORKDIR /workspace
 COPY --chown=${USER_UID}:${USER_GID} . src/rqt_frame_editor_plugin/
 RUN chown "$USER_UID:$USER_GID" /workspace
+# Give sudo to container user
+RUN printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$USERNAME" > /etc/sudoers.d/container-user \
+    && chmod 0440 /etc/sudoers.d/container-user
 USER ${USERNAME}
 
 # Give Terminator a writable per-user config.
