@@ -1,0 +1,33 @@
+name: rqt_frame_editor_plugin
+
+services:
+  frame-editor:
+    # Build from the repo root using the host IDs supplied by the launcher.
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        - USERNAME
+        - USER_UID
+        - USER_GID
+    init: true # Forward signals and reap child processes.
+    # X11 authorization cookies can be tied to the host name.
+    uts: host
+    network_mode: host
+    # Use the host display and render OpenGL in software.
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/container.xauth
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    # Mount the live repo and the host's X11 socket and cookie.
+    volumes:
+      - ..:/workspace/src/rqt_frame_editor_plugin
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - type: bind
+        source: ${XAUTHORITY:-${HOME}/.Xauthority}
+        target: /tmp/container.xauth
+        read_only: true
+        # Fail if the cookie file is missing instead of creating a directory.
+        bind:
+          create_host_path: false

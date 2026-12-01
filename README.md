@@ -36,7 +36,25 @@ frame editor rqt-plugin
 * Group frames: You can group frames by adding a "group" entry in the yaml file. Frames with the same "group" entry will grouped.
 
 ### Installation:
-#### Clone this repository into your colcon workspace.
+
+#### Docker
+
+Requires Docker Compose.
+
+From the repo, run `./docker-launch.sh`.
+
+Example to try out from Terminator:
+
+```
+ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur10 robot_ip:=192.168.56.5
+ros2 run rqt_joint_trajectory_controller rqt_joint_trajectory_controller
+```
+
+The launcher builds the image with your host user IDs and mounts the repo
+and launches a Terminator Session with ROS already sourced.
+Closing the last Terminator window removes the container and its Compose network.
+
+#### Local: Clone this repository into your colcon workspace.
 
 ``` 
 git clone https://github.com/ipa320/rqt_frame_editor_plugin.git
