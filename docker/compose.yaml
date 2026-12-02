@@ -20,6 +20,7 @@ services:
       XAUTHORITY: /tmp/container.xauth
       QT_X11_NO_MITSHM: "1"
       LIBGL_ALWAYS_SOFTWARE: "1"
+      ROS_DOMAIN_ID: "0"
     # Mount the live repo and the host's X11 socket and cookie.
     volumes:
       - ..:/workspace/src/rqt_frame_editor_plugin
